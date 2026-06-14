@@ -1,0 +1,8 @@
+{
+  "name": "Remix: Saiba Toolbisnis SalesPage Builder v4.6",
+  "description": "An assistant to generate structured prompt structures for landing pages/copywriting. The \u0027Generate\u0027 button becomes active when the form is complete and the description has a safe Trust Score.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

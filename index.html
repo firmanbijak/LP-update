@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saiba Landing Builder</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #22c55e; /* green-500 */
+            --secondary: #16a34a; /* green-600 */
+            --primary-light: #f0fdf4; /* green-50 */
+            --bg: #f8fafc; /* slate-50 */
+            --text: #0f172a; /* slate-900 */
+            --text-muted: #64748b; /* slate-500 */
+            --border: #e2e8f0; /* slate-200 */
+            --tertiary: #64748b;
+            --accent: #84cc16; /* lime-500 / stabilo */
+            --font-main: 'Inter', sans-serif;
+        }
+        
+        html.dark {
+            --bg: #040406; /* premium deep pitch black */
+            --text: #f8fafc; /* high-contrast white text */
+            --text-muted: #94a3b8; /* comfortable slate-400 */
+            --border: #1c1d22; /* crisp extremely dark border */
+            --primary-light: #052e16; /* deep emerald dark tone */
+            --primary: #22c55e; /* vibrant neon green */
+            --accent: #84cc16; /* energetic neon stabilo */
+        }
+
+        body { 
+            font-family: var(--font-main); 
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            overflow: hidden;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        #root {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        h1, h2, h3, h4 { tracking-tight: -0.025em; }
+        .label-caps {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+        }
+
+        .theme-text-accent { color: var(--accent); }
+        .pro-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        html.dark .pro-card {
+            background: #0c0c10 !important; /* luxury rich dark card background */
+            border-color: #1e2026 !important;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        html.dark .custom-scrollbar::-webkit-scrollbar-thumb { background: #27272a; }
+        html.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+
+        .market-dropdown {
+            max-height: 400px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+        }
+        .market-group-title {
+            padding: 8px 12px;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #94a3b8;
+            background: #f8fafc;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        html.dark .market-group-title {
+            background: #18181b;
+            color: #a1a1aa;
+        }
+
+        .market-option {
+            padding: 10px 16px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .market-option:hover {
+            background-color: #f0fdf4;
+            color: #22c55e;
+        }
+        html.dark .market-option:hover {
+            background-color: #052e16;
+            color: #22c55e;
+        }
+
+        .awareness-item, .selection-item {
+            padding: 12px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            background: white;
+        }
+        html.dark .awareness-item, html.dark .selection-item {
+            background: #0c0c10;
+            border-color: #1c1d22;
+        }
+
+        .awareness-item:hover, .selection-item:hover {
+            border-color: #22c55e;
+            background: #f8fafc;
+        }
+        html.dark .awareness-item:hover, html.dark .selection-item:hover {
+            border-color: #22c55e;
+            background: #141419;
+        }
+
+        .awareness-item.selected, .selection-item.selected {
+            border-color: #22c55e;
+            background: #f0fdf4;
+            box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.1);
+        }
+        html.dark .awareness-item.selected, html.dark .selection-item.selected {
+            border-color: #22c55e;
+            background: #022c22;
+            box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.2);
+        }
+        .awareness-badge {
+            font-size: 9px;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+            display: inline-block;
+        }
+
+        .selection-row {
+            display: flex;
+            overflow-x: auto;
+            gap: 12px;
+            padding-bottom: 8px;
+            scroll-snap-type: x mandatory;
+        }
+        .selection-item {
+            flex: 0 0 240px;
+            scroll-snap-align: start;
+        }
+
+        /* 📱 CSS Media Queries for Responsive Design and Readability */
+        @media (max-width: 640px) {
+            body {
+                height: auto;
+                min-height: 100vh;
+                overflow-y: auto !important;
+            }
+            #root {
+                height: auto;
+                display: block;
+            }
+            main {
+                overflow-y: visible !important;
+                padding-left: 1rem !important;
+                padding-right: 1rem !important;
+                padding-top: 1.5rem !important;
+                padding-bottom: 3rem !important;
+            }
+            .pro-card {
+                padding: 1.25rem !important;
+                border-radius: 16px !important;
+            }
+            input, select, textarea {
+                font-size: 14px !important;
+                padding: 10px 14px !important;
+            }
+            /* Make swipers wider & easier to slide on small phones */
+            .selection-item {
+                flex: 0 0 85% !important;
+            }
+            h1 {
+                font-size: 1.875rem !important; /* text-3xl */
+                line-height: 2.25rem !important;
+            }
+            p.text-lg {
+                font-size: 1rem !important;
+                line-height: 1.5rem !important;
+            }
+        }
+
+        @media (min-width: 641px) and (max-width: 1024px) {
+            main {
+                padding-left: 1.5rem !important;
+                padding-right: 1.5rem !important;
+            }
+            .pro-card {
+                padding: 1.75rem !important;
+            }
+            .selection-item {
+                flex: 0 0 260px !important;
+            }
+        }
+
+        @media (min-width: 1025px) {
+            /* Turn horizontal swipers into a beautiful responsive grid on desktop */
+            .selection-row {
+                display: grid !important;
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important;
+                overflow-x: visible !important;
+                gap: 16px !important;
+                padding-bottom: 0 !important;
+            }
+            .selection-item {
+                flex: none !important;
+            }
+        }
+
+        /* Dynamic Dark Mode Global Overrides */
+        html.dark body {
+            background-color: #040406;
+            color: #f1f5f9;
+        }
+        
+        html.dark h1, html.dark h2, html.dark h3, html.dark h4, html.dark label {
+            color: #ffffff !important;
+        }
+
+        html.dark .bg-white {
+            background-color: #0c0c10 !important;
+        }
+
+        html.dark .bg-slate-50 {
+            background-color: #040406 !important;
+        }
+
+        html.dark .bg-indigo-50 {
+            background-color: #1c1917 !important;
+            color: #f97316 !important;
+        }
+
+        html.dark .bg-slate-100 {
+            background-color: #121216 !important;
+        }
+
+        html.dark .border-slate-200 {
+            border-color: #1c1d22 !important;
+        }
+
+        html.dark .border-slate-100 {
+            border-color: #1c1d22 !important;
+        }
+
+        html.dark .text-slate-900 {
+            color: #ffffff !important;
+        }
+
+        html.dark .text-slate-800 {
+            color: #f1f5f9 !important;
+        }
+
+        html.dark .text-slate-700 {
+            color: #cbd5e1 !important;
+        }
+
+        html.dark .text-slate-600 {
+            color: #a1a1aa !important;
+        }
+
+        html.dark .text-slate-500 {
+            color: #71717a !important;
+        }
+
+        html.dark .text-slate-400 {
+            color: #a1a1aa !important;
+        }
+
+        html.dark .text-slate-300 {
+            color: #cbd5e1 !important;
+        }
+
+        html.dark input, html.dark select, html.dark textarea {
+            background-color: #121216 !important;
+            color: #ffffff !important;
+            border-color: #1c1d22 !important;
+        }
+
+        html.dark input::placeholder, html.dark textarea::placeholder {
+            color: #52525b !important;
+        }
+
+        html.dark .bg-indigo-50\/30 {
+            background-color: rgba(6, 95, 70, 0.1) !important; /* replaced with comfortable dark emerald bg shadow for builder cards */
+        }
+        html.dark .border-indigo-100 {
+            border-color: #065f46 !important; /* Green glowing border builder card */
+        }
+        html.dark .bg-purple-50\/30 {
+            background-color: rgba(146, 64, 14, 0.1) !important; /* Amberbg */
+        }
+        html.dark .border-purple-100 {
+            border-color: #92400e !important; /* Orange glow */
+        }
+        html.dark .bg-emerald-50\/30 {
+            background-color: rgba(6, 95, 70, 0.1) !important;
+        }
+        html.dark .border-emerald-100 {
+            border-color: #065f46 !important;
+        }
+        html.dark .bg-blue-50\/30 {
+            background-color: rgba(146, 64, 14, 0.1) !important;
+        }
+        html.dark .border-blue-100 {
+            border-color: #92400e !important;
+        }
+        html.dark .bg-amber-50\/30 {
+            background-color: rgba(146, 64, 14, 0.1) !important;
+        }
+        html.dark .border-amber-100 {
+            border-color: #ba3d00 !important;
+        }
+        html.dark .border-dashed {
+            border-color: #27272a !important;
+        }
+        html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+            border-color: #1c1d22 !important;
+        }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "@google/genai": "https://esm.sh/@google/genai",
+    "lucide-react": "https://esm.sh/lucide-react@^0.474.0",
+    "motion/react": "https://esm.sh/motion/react@^12.0.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
